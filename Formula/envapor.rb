@@ -10,15 +10,16 @@
 # keeps upgrades and `brew uninstall` fully managed by Homebrew while reusing a
 # single installer across macOS and Linux.
 #
-# On each release, bump `version` to the published tag and refresh `sha256` to
-# match installers/install.sh at that ref.
+# On each release, bump `version` and the tag in `url` to the published tag,
+# and refresh `sha256` to match installers/install.sh at that tag. The URL is
+# pinned to the tag, not main, so edits on main never break the hash check.
 
 class Envapor < Formula
   desc "Commit your secrets, securely"
   homepage "https://github.com/automazeio/envapor"
-  url "https://raw.githubusercontent.com/automazeio/envapor/main/installers/install.sh"
-  version "0.1.0"
-  sha256 "c4066cda2a49fe476374b59e3298f54e0187dfb8db42a97d9cb2d09c2820bf10"
+  url "https://raw.githubusercontent.com/automazeio/envapor/v0.3.1/installers/install.sh"
+  version "0.3.1"
+  sha256 "9d7a1edf97b2bae2e4f17216551b80bbf02f31915a2fa24b8cb8da6205948123"
   license "Apache-2.0"
 
   def install
